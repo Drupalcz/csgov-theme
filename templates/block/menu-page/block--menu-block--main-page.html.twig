@@ -1,0 +1,23 @@
+{#
+/**
+ * @file
+ * In-page submenu: a menu_block block with the "main_page" theme suggestion.
+ *
+ * The template is bound to the suggestion, not to a block ID, so it also
+ * applies in sub-themes and to blocks created by hand.
+ *
+ * The block label is not printed on purpose: with the "active item" label
+ * type it repeats the page title right below the H1. The landmark gets
+ * a fixed label that tells it apart from the main navigation.
+ */
+#}
+{{ attach_library('csgov_theme/block-menu-page') }}
+{% if content['#items']|length > 0 %}
+  <nav{{ attributes.addClass('block', 'menu-page')|without('role', 'aria-labelledby') }} aria-label="{{ 'Submenu'|t({}, {'context': 'CSGOV: In Page Menu'}) }}">
+    <div class="gov-container">
+      {{ title_prefix }}
+      {{ title_suffix }}
+      {{ content }}
+    </div>
+  </nav>
+{% endif %}

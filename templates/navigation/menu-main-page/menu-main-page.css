@@ -25,7 +25,10 @@
   }
 }
 
-.csgov-menu-page__link--link {
+/* The links also carry the .csgov-menu__link--level-1 class of the main menu.
+ * The extra .csgov-menu-page raises specificity above menu-main.css, whose
+ * load order is not guaranteed (BigPipe may deliver it after this file). */
+.csgov-menu-page .csgov-menu-page__link--link {
   background: var(--csgov-menu-main-on-page-background);
   color: var(--csgov-menu-main-on-page-foreground);
   display: grid;
@@ -40,14 +43,14 @@
   align-items: center;
 }
 
-.csgov-menu-page__link--link:hover,
-.csgov-menu-page__link--link:focus {
+.csgov-menu-page .csgov-menu-page__link--link:hover,
+.csgov-menu-page .csgov-menu-page__link--link:focus {
   background: var(--csgov-menu-main-on-page-background-hover);
   color: var(--csgov-menu-main-on-page-foreground-hover);
   transition: var(--csgov-transition-in);
 }
 
-.csgov-menu-page__link--link:before {
+ul.csgov-menu-page .csgov-menu-page__link--link:before {
   display: none;
 }
 
@@ -56,8 +59,8 @@
   width: 1.5rem;
 }
 
-.csgov-menu-page__link--link:hover .menu-link-item__icon,
-.csgov-menu-page__link--link:focus .menu-link-item__icon {
+.csgov-menu-page .csgov-menu-page__link--link:hover .menu-link-item__icon,
+.csgov-menu-page .csgov-menu-page__link--link:focus .menu-link-item__icon {
   color: var(--csgov-menu-main-on-page-foreground-hover);
   fill: var(--csgov-menu-main-on-page-foreground-hover);
 }
