@@ -1,5 +1,10 @@
 $schema: https://git.drupalcode.org/project/drupal/-/raw/10.1.x/core/modules/sdc/src/metadata.schema.json
 name: Stepper Item
+libraryOverrides:
+  dependencies:
+    - core/drupal
+    - core/once
+    - gov_cz/toggle-section
 props:
   type: object
   properties:
